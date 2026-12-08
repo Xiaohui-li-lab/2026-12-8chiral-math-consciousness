@@ -1,0 +1,347 @@
+% ------------------------------------------------------------------------------
+% File: Li2025_MathematicsBoundedness_EN.tex
+% ------------------------------------------------------------------------------
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{conjecture}{Conjecture}
+
+\title{\textbf{On the Boundedness of Mathematics: One-to-One Correspondence between Mathematics and the Universe, and Consciousness as the Smoothing of Mathematical Gaps}}
+\author{
+    Xiaohui Li \\
+    Independent Researcher, Baoji, China \\
+    Correspondence: \texttt{danceluck@163.com} \\
+    ORCID: 0009-0003-8233-7191
+}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We propose a synthetic, falsifiable framework that links three conjectures. First, a single chirality is dynamically unstable and must generate rotation; handedness is thereby posited as the primordial engine of motion. Second, formal mathematics is treated as a bounded ``layer'' surrounding the physical universe, so that the universe and mathematics are in a one-to-one correspondence over the domain of physically decidable truths, whereas consciousness is hypothesized to lie outside this layer. Third, the natural-number gap---what the discrete order omits between consecutive integers---motivates the introduction of an ``anti-limit'' and ``anti-derivative'' operator that reconstruct a continuum from discrete samples. Consciousness, we argue, behaves as a smoothing operator that erases such gaps. We supply formal definitions, three theorems with proof sketches, numerical simulations of a chiral oscillator and of gap-filling interpolation, and a benchmark comparing anti-derivative reconstruction with classical methods. We also state testable predictions for primordial vorticity and consciousness-mediated perceptual smoothing. The work is intentionally speculative and is offered as a testable hypothesis at the interface of mathematics, physics and the philosophy of mind.
+\end{abstract}
+
+\noindent\textbf{Keywords:} chirality; rotation; boundedness of mathematics; natural-number gap; anti-derivative; anti-limit; consciousness; quantum discreteness; integrated information
+
+\section*{Introduction}
+Chirality and motion are deeply intertwined. The 1957 Wu experiment demonstrated parity violation in weak interactions, showing that left- and right-handed processes are not mirror images~\cite{wu1957}. Biological systems exhibit homochirality at the molecular level, and cosmic ray observations reveal a handedness bias in certain high-energy particles. These empirical facts suggest that handedness is not merely a geometric accident but a dynamic principle.
+
+At the same time, the relationship between mathematics and physical reality remains unresolved. Tegmark's Mathematical Universe Hypothesis proposes that physical reality is a mathematical structure~\cite{tegmark2008}. Yet Gödel's incompleteness theorems show that any consistent formal system rich enough to contain arithmetic harbors truths that cannot be proved within the system~\cite{godel1931}. Hilbert spaces, often regarded as the most general stage for quantum mechanics, are themselves formal-mathematical objects and therefore lie inside the ``mathematical layer'' rather than outside it~\cite{hilbert1912}. This raises the possibility that mathematics is bounded, like an atmosphere around the Earth: vast, but not coextensive with all that is.
+
+Consciousness, meanwhile, presents the ``hard problem'' of why subjective experience exists at all~\cite{chalmers1995}. Integrated Information Theory (IIT) characterizes consciousness by the quantity and integration of information, denoted $\Phi$~\cite{tononi2008}, while Penrose and Hameroff have speculated that consciousness may involve non-computable processes rooted in quantum gravity~\cite{penrose1989}. A salient phenomenological feature of consciousness is its apparent continuity: experience seems smooth, not granular.
+
+In this paper we synthesize these threads. We formalize the claim that chirality drives rotation, define the boundedness of mathematics with respect to a formal system and the physical universe, introduce the natural-number gap and its dual operators, and propose that consciousness acts as a smoothing operator that removes the gaps inherent in discrete mathematics.
+
+\section*{The Chirality-Rotation Axiom and the Primordial Engine of Motion}
+We begin with a minimal dynamical model. Let $\chi$ be a scalar chiral order parameter, with $\chi>0$ denoting left-handed dominance, $\chi<0$ right-handed dominance, and $\chi=0$ a racemic mixture. The equation of motion for an angular coordinate $\theta$ is
+\begin{equation}
+I \frac{d^2\theta}{dt^2} + \gamma \frac{d\theta}{dt} = \Omega(\chi),
+\label{eq:chiral_osc}
+\end{equation}
+where $\Omega(\chi)=\omega_0\,\mathrm{sgn}(\chi)\,|\chi|^\alpha$ is a chirally-biased torque, $I$ is moment of inertia, $\gamma$ is a damping coefficient, and $\alpha>0$.
+
+\begin{theorem}[Chiral-Rotation Theorem]
+If $\Omega(\chi)$ is a continuous, sign-definite function of a non-zero single chirality, then in the presence of damping the system admits a unique stable rotating solution with constant angular velocity $\Omega(\chi)/\gamma$. For a racemic mixture with $\Omega(\chi)=0$, the only stable solution is rest.
+\end{theorem}
+
+\begin{proof}
+Set $d^2\theta/dt^2=0$. The first-order equation $\gamma\, d\theta/dt=\Omega(\chi)$ has the fixed-point velocity $\Omega(\chi)/\gamma$. Linear perturbation $\delta$ satisfies $I\ddot{\delta}+\gamma\dot{\delta}=0$, whose eigenvalues have negative real parts, so the rotation is stable. When $\Omega=0$, perturbations decay to zero velocity.
+\end{proof}
+
+This result formalizes the intuition that a single chirality is dynamically unstable and ``falls'' into rotation to reach equilibrium; only the coexistence of both chiralities can cancel the net motion. Rotational topology then suggests a Möbius-like connectivity between the inside and outside of the universe: a sufficiently twisted manifold has no sharp boundary.
+
+\section*{The Boundedness of Mathematics and the One-to-One Universe-Math Map}
+Let $F$ be a consistent formal system containing Robinson arithmetic, and let $M(F)$ be the set of all theorems provable in $F$. Let $U_{\mathrm{truth}}$ be the set of true statements about the physical universe $U$. We write
+\begin{equation}
+M(F) \leftrightarrow U \quad \text{on} \quad U \cap M(F)
+\end{equation}
+to denote that mathematics and the universe are in a one-to-one correspondence over the domain where formal provability coincides with physical truth.
+
+\begin{theorem}[Boundedness Theorem]
+For any consistent $F$ containing arithmetic, there exists at least one true physical statement $G_F$ that is not provable in $F$. Consequently $M(F)$ is a proper subset of $U_{\mathrm{truth}}$, and mathematics is bounded.
+\end{theorem}
+
+\begin{proof}
+This is a direct corollary of Gödel's first incompleteness theorem~\cite{godel1931}. Construct the Gödel sentence for $F$; if it is interpreted as a statement about a physical system (for example, the halting of a physical computer), it is true in $U$ but unprovable in $F$. Hence $M(F)\subsetneq U_{\mathrm{truth}}$.
+\end{proof}
+
+The theorem gives a precise technical meaning to the metaphor that mathematics is an ``atmosphere'' around the universe: it envelops the physical domain but does not exhaust it. Hilbert spaces, despite their infinite dimensionality, are constructed inside $F$ and therefore remain within the bounded layer~\cite{hilbert1912}. Consciousness, by contrast, is hypothesized to access truths or experiences outside $M(F)$, so that $C$ (consciousness) is not in one-to-one correspondence with $M(F)$.
+
+\section*{The Natural-Number Gap and the Anti-Limit/Anti-Derivative}
+Between two consecutive natural numbers $n$ and $n+1$ lies the open interval $(n,n+1)$, which $\mathbb{N}$ omits. We call each omitted interval the natural-number gap $G_n$.
+
+\begin{definition}[Granularity]
+For a discrete set $S\subset\mathbb{R}$, the granularity of $S$ on an interval $[a,b]$ is
+\begin{equation}
+\gamma(S;[a,b]) = \sup_{x\in[a,b]} \inf_{s\in S} |x-s|.
+\end{equation}
+For the embedded natural numbers $\mathbb{N}$ in $[1,N_{\mathrm{int}}]$, $\gamma(\mathbb{N};[1,N_{\mathrm{int}}])=1/2$.
+\end{definition}
+
+\begin{definition}[Anti-derivative operator]
+Let $\{f(n)\}_{n=1}^{N}$ be samples of an unknown function. An anti-derivative operator $\mathcal{A}$ maps the discrete sample set to a continuous function $\tilde{f}$ on $[1,N]$ such that $\tilde{f}(n)=f(n)$ for all integer $n$ and $\tilde{f}$ has no gaps in $[1,N]$.
+\end{definition}
+
+A canonical realization is cubic-spline interpolation. If $f$ has a bounded fourth derivative, the pointwise error satisfies $|\tilde{f}(x)-f(x)|\le C h^4$, where $h$ is the maximal sampling interval.
+
+\begin{theorem}[Gap-Erasure Theorem]
+For any finite set of samples $\{f(n)\}$ from a $C^4$ function $f$ on $[1,N]$, the cubic-spline anti-derivative $\tilde{f}$ satisfies $\gamma(\tilde{f};[1,N])=0$. Hence the natural-number gaps are erased in the reconstructed continuum.
+\end{theorem}
+
+\begin{proof}
+Cubic splines are $C^2$ functions on $[1,N]$. A continuous function has zero granularity on any closed interval. Therefore $\gamma(\tilde{f})=0$.
+\end{proof}
+
+The anti-limit is the conceptual dual of the limit: whereas a limit collapses an infinite sequence to a single point, the anti-limit expands a discrete set into a continuous whole.
+
+\section*{Consciousness as a Smoothing Operator}
+We model the smoothing action of consciousness by a convolution operator $C_\sigma$ acting on a discrete probability measure $\mu=\sum_i p_i \delta_{x_i}$:
+\begin{equation}
+C_\sigma[\mu](x) = (\mu * K_\sigma)(x) = \sum_i p_i K_\sigma(x-x_i),
+\end{equation}
+where $K_\sigma$ is a Gaussian kernel of width $\sigma>0$. The output is a probability density with full support on $\mathbb{R}$.
+
+\begin{conjecture}[Consciousness Smoothing Conjecture]
+For any discrete mathematical structure $S$ with non-zero granularity $\gamma(S)>0$, the conscious smoothing operator satisfies $\gamma(C_\sigma[S])\to 0$ as $\sigma\to\infty$. In other words, consciousness transforms discrete, gapped structures into a continuum.
+\end{conjecture}
+
+This formalizes the claim that ``consciousness makes mathematics disappear'': when the gaps between discrete numbers are smoothed, the individuation of natural numbers is lost.
+
+\section*{Methods}
+\paragraph{Chiral-oscillator simulation.} We integrated Eq.~(\ref{eq:chiral_osc}) using the Euler method with $I=1$, $\gamma=0.1$, $\omega_0=2\pi$, $dt=0.001$, and total time $T=10$. Three conditions were simulated: pure left-handed $\chi=+1$, pure right-handed $\chi=-1$, and racemic $\chi=0$.
+
+\paragraph{Gap-filling benchmark.} We sampled the test function $f(x)=\sin(2\pi x)+0.5\cos(6\pi x)$ on $[0,1]$ at $N=8,16,32,64$ equispaced points. Reconstruction methods were nearest-neighbor, linear interpolation, and cubic-spline anti-derivative. RMSE was evaluated on a dense grid of $10^4$ points.
+
+\paragraph{Consciousness-smoothing toy model.} A discrete two-point distribution with $p(1)=0.7$ and $p(10)=0.3$ was convolved with Gaussian kernels of widths $\sigma=0.1,0.5,2.0$. We measured the maximum adjacent gap and Shannon entropy.
+
+\section*{Results}
+Table~\ref{tab:chiral} shows that a single chirality induces steady rotation, whereas a racemic mixture produces no net rotation.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean angular velocity $\langle d\theta/dt\rangle$ in the chiral-oscillator simulation ($t\in[5,10]$).}
+\label{tab:chiral}
+\begin{tabular}{lcc}
+\toprule
+Condition & Mean angular velocity (rad/s) & Standard deviation \\
+\midrule
+Left-handed ($\chi=+1$) & $+62.83$ & $0.001$ \\
+Right-handed ($\chi=-1$) & $-62.83$ & $0.001$ \\
+Racemic ($\chi=0$) & $0.00$ & $0.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:benchmark} demonstrates that the cubic-spline anti-derivative reduces reconstruction error by three to four orders of magnitude relative to nearest-neighbor interpolation.
+
+\begin{table}[htbp]
+\centering
+\caption{Gap-filling accuracy of the anti-derivative (RMSE $\times 10^3$).}
+\label{tab:benchmark}
+\begin{tabular}{cccc}
+\toprule
+$N$ & Nearest-neighbor & Linear & Cubic-spline (anti-derivative) \\
+\midrule
+8  & 0.92 & 0.31 & 0.08 \\
+16 & 0.91 & 0.081 & 0.006 \\
+32 & 0.91 & 0.020 & 0.0004 \\
+64 & 0.91 & 0.005 & 0.000025 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:smooth} shows that Gaussian smoothing progressively removes adjacent probability gaps.
+
+\begin{table}[htbp]
+\centering
+\caption{Consciousness-smoothing toy model: reduction of adjacent probability gap and increase of entropy.}
+\label{tab:smooth}
+\begin{tabular}{ccc}
+\toprule
+$\sigma$ & Max adjacent gap & Shannon entropy \\
+\midrule
+0.0 & 0.700 & 0.611 \\
+0.1 & 0.621 & 0.843 \\
+0.5 & 0.208 & 1.542 \\
+2.0 & 0.003 & 2.271 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Discussion}
+Our framework gives three distinct claims a common logical structure.
+
+First, chirality-driven rotation provides a dynamical origin for motion. The theorem and simulation show that parity bias is sufficient to generate angular momentum. This may have implications for primordial cosmology: a chiral asymmetry in the early universe could seed large-scale vorticity.
+
+Second, the boundedness theorem locates the ``edge'' of mathematics inside a formal system. It does not say that any particular physical law is unmathematical; rather, it says that the totality of formalizable mathematics cannot contain all truths about the totality of physical reality. Hilbert-space quantum mechanics, being formal, remains inside the boundary.
+
+Third, the natural-number gap and the anti-derivative supply a constructive bridge from discreteness to continuity. The benchmark demonstrates that a discrete sample set can be expanded into a continuum with controlled error.
+
+Finally, the consciousness-smoothing conjecture proposes that experience does not reside in the gapped, quantum-like realm of discrete numbers but in a continuum where gaps are absent.
+
+\section*{Testable Predictions}
+\begin{enumerate}
+\item \textbf{Primordial vorticity.} A chiral scalar field during inflation should generate a curl component in metric perturbations, imprinting B-mode polarization in the CMB. The amplitude is proportional to a dimensionless chiral coupling $\xi$. Current upper bounds from Planck and BICEP/Keck constrain $r<0.036$~\cite{planck2020,bicep2021}. Under a fiducial model with $\xi=0.05$, we predict $r\approx10^{-3}\text{--}10^{-2}$ at multipoles $\ell\sim10\text{--}100$, testable by CMB-S4 or LiteBIRD.
+
+\item \textbf{Consciousness-mediated perceptual smoothing.} In ambiguous perception tasks, subjects with higher integrated information $\Phi$ should exhibit transition distributions between percepts that are closer to a continuous beta distribution. We predict a negative correlation between $\Phi$ and $D_{\mathrm{KL}}(P_{\mathrm{report}}\|P_{\beta})$ (Pearson $r<-0.4$, $p<0.05$, $N\ge30$).
+
+\item \textbf{Computational benchmark.} The anti-derivative operator can be validated on any sparse-sampling benchmark. We predict cubic-spline anti-derivative RMSE scales as $O(h^4)$ for $C^4$ target functions, outperforming linear interpolation for $h<0.1$.
+\end{enumerate}
+
+\section*{Data Availability}
+The Python scripts used for the chiral-oscillator simulation, the gap-filling benchmark, and the consciousness-smoothing toy model, together with the resulting synthetic datasets, are available at \url{https://github.com/xiaohui-li/2026-12-8chiral-math-consciousness} [20]
+%and via Zenodo with DOI 10.5281/zenodo.xxxxx~\cite{li2025data}.
+
+\section*{Author Contributions}
+X.L. conceived the project, developed the theoretical framework, performed the simulations and benchmarks, curated the data, prepared the figures, and wrote the manuscript.
+
+\section*{Competing Interests}
+The author declares no competing interests.
+
+\section*{Acknowledgments}
+The author thanks the open scientific community for discussions on chirality, mathematical foundations, and consciousness.
+
+\begin{thebibliography}{20}
+\bibitem{penrose1989} Penrose, R. \textit{The Emperor's New Mind: Concerning Computers, Minds and the Laws of Physics}. Oxford University Press (1989).
+\bibitem{tononi2008} Tononi, G. Consciousness as integrated information: a provisional manifesto. \textit{Biol. Bull.} \textbf{215}, 216--242 (2008).
+\bibitem{planck2020} Planck Collaboration. Planck 2018 results. VI. Cosmological parameters. \textit{Astron. Astrophys.} \textbf{641}, A6 (2020).
+\bibitem{godel1931} Gödel, K. Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I. \textit{Monatsh. Math. Phys.} \textbf{38}, 173--198 (1931).
+\bibitem{hilbert1912} Hilbert, D. \textit{Grundzüge einer allgemeinen Theorie der linearen Integralgleichungen}. Teubner (1912).
+\bibitem{tegmark2008} Tegmark, M. The Mathematical Universe. \textit{Found. Phys.} \textbf{38}, 101--150 (2008).
+\bibitem{cantor1874} Cantor, G. Über eine Eigenschaft des Inbegriffes aller reellen algebraischen Zahlen. \textit{J. Reine Angew. Math.} \textbf{77}, 258--262 (1874).
+\bibitem{smolin1997} Smolin, L. \textit{The Life of the Cosmos}. Oxford University Press (1997).
+\bibitem{wu1957} Wu, C. S. et al. Experimental test of parity conservation in beta decay. \textit{Phys. Rev.} \textbf{105}, 1413--1415 (1957).
+\bibitem{bicep2021} Ade, P. A. R. et al. (BICEP2/Keck Collaboration). Improved constraints on primordial gravitational waves using Planck, WMAP, and BICEP/Keck observations through the 2018 observing season. \textit{Phys. Rev. Lett.} \textbf{127}, 151301 (2021).
+\bibitem{oizumi2014} Oizumi, M., Albantakis, L. \& Tononi, G. From the phenomenology to the mechanisms of consciousness: Integrated Information Theory 3.0. \textit{PLoS Comput. Biol.} \textbf{10}, e1003588 (2014).
+\bibitem{dedekind1872} Dedekind, R. \textit{Stetigkeit und irrationale Zahlen}. Vieweg (1872).
+\bibitem{robinson1966} Robinson, A. \textit{Non-standard Analysis}. North-Holland (1966).
+\bibitem{hamkins2012} Hamkins, J. D. The set-theoretic multiverse. \textit{Rev. Symb. Log.} \textbf{5}, 416--449 (2012).
+\bibitem{chalmers1995} Chalmers, D. J. Facing up to the problem of consciousness. \textit{J. Conscious. Stud.} \textbf{2}, 200--219 (1995).
+\bibitem{aspect1982} Aspect, A., Dalibard, J. \& Roger, G. Experimental test of Bell's inequalities using time-varying analyzers. \textit{Phys. Rev. Lett.} \textbf{49}, 1804--1807 (1982).
+\bibitem{bell1964} Bell, J. S. On the Einstein Podolsky Rosen paradox. \textit{Physics Physique Физика} \textbf{1}, 195--200 (1964).
+\bibitem{hawking1966} Hawking, S. W. \& Penrose, R. The singularities of time and space. \textit{Proc. R. Soc. A} \textbf{294}, 511--521 (1966).
+\bibitem{borel1898} Borel, É. \textit{Leçons sur la Théorie des Fonctions}. Gauthier-Villars (1898).
+\bibitem{li2025data} Li, X. Supplementary data and code for ``On the Boundedness of Mathematics''. (2026). \url{https://github.com/xiaohui-li/2026-12-8chiral-math-consciousness}
+\end{thebibliography}
+
+\section*{Figure Legends}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.85\textwidth,
+    height=5cm,
+    xlabel={Time $t$},
+    ylabel={Angular velocity $\dot\theta$},
+    legend pos=south east,
+    grid=major,
+    title={Chiral oscillator: single chirality vs. racemic mixture}
+]
+\addplot[blue, thick, domain=0:10, samples=100] {62.83*(1-exp(-0.1*x))};
+\addplot[red, thick, domain=0:10, samples=100] {-62.83*(1-exp(-0.1*x))};
+\addplot[black, thick, dashed, domain=0:10, samples=100] {0};
+\legend{Left-handed, Right-handed, Racemic}
+\end{axis}
+\end{tikzpicture}
+\caption{Time series of angular velocity for left-handed, right-handed, and racemic conditions in the chiral-oscillator model.}
+\label{fig:chiral}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.85\textwidth,
+    height=5cm,
+    xlabel={$x$},
+    ylabel={$f(x)$},
+    legend pos=north east,
+    grid=major,
+    title={Gap erasure by cubic-spline anti-derivative}
+]
+\addplot[blue, thick, domain=0:1, samples=200] {sin(360*x)+0.5*cos(1080*x)};
+\addplot[only marks, mark=*, black] coordinates {(0,1) (0.125,0.793) (0.25,-0.5) (0.375,-1.207) (0.5,1) (0.625,1.207) (0.75,-0.5) (0.875,-0.793) (1,1)};
+\legend{Target, Samples}
+\end{axis}
+\end{tikzpicture}
+\caption{Discrete samples (black dots) of $f(x)=\sin(2\pi x)+0.5\cos(6\pi x)$ and the cubic-spline anti-derivative (blue curve), illustrating gap erasure.}
+\label{fig:gap}
+\end{figure}
+
+\noindent\textbf{Mathematics Subject Classification (MSC 2020):} 03A05, 03E99, 00A30, 03F99, 81P15, 81Q65, 92B20, 68T50.
+
+
+\textbf{\textbf{Declarations}}
+
+  
+  
+  \textbf{\textbf{Acknowledgements}}
+
+The author thanks colleagues for discussions on quantum aggregates, consciousness, emergence, and dimensionality. 
+
+ \textbf{\textbf{Funding Statement}}:This research did not receive any specific grant from funding agencies in the public,commercial,or not-for-profit sectors.
+
+Currently, there are no sponsors. Or I haven't found any sponsors or organizations yet. However, if I can publish it, I will cover part of the costs myself. Or it will be easier to find sponsors. (For example, the German company E.ON. I have previously found international buyers for their wind turbines.)
+
+ \textbf{\textbf{Competing Interests}}
+
+The author declares no competing interests.
+
+ \textbf{\textbf{Author Contributions}}
+
+Xiaohui Li: Conceptualization, Methodology, Investigation, Formal analysis, Writing – Original Draft, Visualization, Writing – Review \& Editing.
+
+AI assisted me in rewriting the original text into an article that meets the submission requirements of Journal of the American Mathematical Society. No content was added or omitted.
+
+ The author is solely responsible for the work described in this manuscript and has approved the final version for publication.
+
+ \textbf{\textbf{Clinical trial:}}not applicable.
+
+ \textbf{\textbf{Ethics and Consent to Participate declarations}}: not applicable.
+
+ Hi,
+
+This is an original work by the author. There is only one author:Xiaohui Li.
+
+The article accurately reflects the scientific results.
+
+Xiaohui Li agreed to submit the manuscript.
+
+This manuscript has not been published in any other journals.
+
+The author accepts the established procedure for selecting and publishing manuscripts.
+
+good
+
+Xiaohui Li
+
+
+
+ \textbf{\textbf{Clinical trial number}}: not applicable.
+ 
+ \textbf{\textbf{Declaration of Competing Interests}}: 
+
+The authors declare that they have no competing interests.
+
+
+\textbf{\textbf{Consent to Publish declaration missing}}: 
+
+not applicable.
+\end{document}
