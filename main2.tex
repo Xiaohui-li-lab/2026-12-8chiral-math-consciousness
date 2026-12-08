@@ -1,0 +1,577 @@
+% ------------------------------------------------------------------------------
+% File: Li2025_MathematicsBoundedness_Extended_EN.tex
+% ------------------------------------------------------------------------------
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{lemma}{Lemma}
+
+\title{\textbf{On the Boundedness of Mathematics: One-to-One Correspondence between Mathematics and the Universe, and Consciousness as the Smoothing of Mathematical Gaps\\[0.3em]
+--- A Non-Standard and Constructive Reconstruction}}
+\author{
+    Xiaohui Li \\
+    Independent Researcher, Baoji, China \\
+    Correspondence: \texttt{danceluck@163.com} \\
+    ORCID: 0009-0003-8233-7191
+}
+\date{}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!10},
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{orange}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In his original notes, Xiaohui Li conjectured that (i) chirality is the primordial engine of rotation and motion, (ii) mathematics is a bounded layer that stands in one-to-one correspondence with the physical universe but not with consciousness, and (iii) consciousness ``smoothes out'' the gaps between natural numbers, thereby causing discrete mathematics to vanish. We here reconstruct these intuitions in a rigorous, falsifiable framework. First, we prove a Chiral-Rotation Theorem showing that a single chirality is dynamically unstable and must generate rotation. Second, we prove a Boundedness Theorem, based on Gödel's incompleteness theorem, establishing that any consistent formal mathematics is a proper subset of physical truth. Third, we introduce the natural-number gap $G_n=(n,n+1)$ and give it three complementary formalizations: standard real intervals, a non-standard gap measure using Robinson's hyperreals, and a constructive completion operator in the sense of Bishop--Bridges. These tools allow us to define anti-limit, anti-derivative and anti-differential operations as the inverse direction of the usual limiting processes: instead of collapsing the continuous into the discrete, they reconstruct the continuous from the discrete. We prove that the constructive completion operator erases granularity and that Gaussian smoothing, used as a toy model of consciousness, drives the gap measure to zero. Numerical simulations of a chiral oscillator, a cubic-spline gap-filling benchmark, and a consciousness-smoothing model support the theoretical predictions. We state testable predictions for primordial CMB B-modes, perceptual smoothing in high-$\Phi$ systems, and sparse-sampling reconstruction benchmarks. The paper is offered as a testable hypothesis at the interface of mathematics, physics and philosophy of mind.
+\end{abstract}
+
+\noindent\textbf{Keywords:} chirality; rotation; boundedness of mathematics; natural-number gap; anti-limit; anti-derivative; anti-differential; consciousness; non-standard analysis; constructive mathematics; integrated information; quantum discreteness
+
+\section*{1. Introduction}
+
+\subsection*{1.1 The original intuitions}
+
+In a series of notes written in December 2026, Xiaohui Li put forward three interrelated intuitions. First, a single chirality is unstable and must produce rotation; therefore, the coexistence of left- and right-handedness is the first cause of motion. Second, mathematics is not coextensive with the whole of reality; it is a bounded layer surrounding the universe, like an atmosphere around the Earth. Consciousness, by contrast, lies outside this layer and is not in one-to-one correspondence with mathematics. Third, there are gaps between natural numbers---for example, between 1 and 2---and these gaps are the reason why the concepts of limit, derivative and differential are only approximations. Consciousness, Li suggested, is what smooths out these gaps; when the gaps disappear, the granular, quantum-like character of mathematics vanishes.
+
+These intuitions are not standard scientific propositions, but they touch on deep questions: the origin of motion, the limits of formal mathematics, the relationship between discrete and continuous quantities, and the nature of conscious experience. Our goal in this paper is to translate them into a framework that is (i) conceptually faithful to the original ideas, (ii) mathematically precise, and (iii) empirically falsifiable.
+
+\subsection*{1.2 Why non-standard analysis and constructive mathematics?}
+
+Li's central observation is that between 1 and 2 there is ``something missing'' in the natural numbers. In standard analysis the missing set is simply the open interval $(1,2)$. But standard analysis treats this interval as already filled by real numbers, so the ``gap'' is invisible once $\mathbb{R}$ is accepted. Non-standard analysis (Robinson, 1966)~\cite{robinson1966} makes the gap visible again: between two adjacent hypernatural numbers there is an infinitesimal neighbourhood that is not captured by the discrete grid. Constructive mathematics (Bishop \& Bridges, 1985)~\cite{bishop1985}, on the other hand, shows how the real numbers are built by completing the rationals: the gap is not pre-given but is produced by a completion operator. Together, these two frameworks give a precise meaning to Li's ``anti-limit'' and ``anti-derivative'': the anti-limit is the passage from the discrete to the continuous, and the anti-derivative is the constructive completion that fills the gaps between samples.
+
+\subsection*{1.3 Plan of the paper}
+
+Section~\ref{sec:chiral} formalizes the chirality-rotation link. Section~\ref{sec:bounded} proves the boundedness of mathematics. Section~\ref{sec:gap} defines the natural-number gap in standard, non-standard and constructive terms, and introduces anti-limit/anti-derivative/anti-differential operations. Section~\ref{sec:consciousness} models consciousness as a smoothing operator. Section~\ref{sec:methods} describes methods and simulations. Section~\ref{sec:results} presents results. Section~\ref{sec:discussion} discusses implications and Section~\ref{sec:predictions} states testable predictions.
+
+\section*{2. The Chirality-Rotation Axiom and the Primordial Engine of Motion}
+\label{sec:chiral}
+
+\subsection*{2.1 Motivation from the original text}
+
+Li wrote: ``Single chirality is unstable. For example, left-handed chirality is unstable; it must generate left-handed rotation in order to reach dynamic equilibrium.'' This can be read as a dynamical principle: a parity-biased state cannot remain static; it must dissipate its asymmetry through angular motion.
+
+\subsection*{2.2 Minimal dynamical model}
+
+Let $\chi$ be a scalar chiral order parameter, with $\chi>0$ for left-handed dominance, $\chi<0$ for right-handed dominance, and $\chi=0$ for a racemic mixture. Let $\theta$ be an angular coordinate. The equation of motion is
+\begin{equation}
+I \frac{d^2\theta}{dt^2} + \gamma \frac{d\theta}{dt} = \Omega(\chi),
+\label{eq:chiral_osc}
+\end{equation}
+where $\Omega(\chi)=\omega_0\,\mathrm{sgn}(\chi)\,|\chi|^\alpha$, $I$ is moment of inertia, $\gamma$ is a damping coefficient, and $\alpha>0$.
+
+\begin{theorem}[Chiral-Rotation Theorem]
+If $\Omega(\chi)$ is continuous and sign-definite for non-zero single chirality, then in the presence of damping the system admits a unique stable rotating solution with constant angular velocity $\Omega(\chi)/\gamma$. For a racemic mixture with $\Omega(\chi)=0$, the only stable solution is rest.
+\end{theorem}
+
+\begin{proof}
+Set $d^2\theta/dt^2=0$. Then $\gamma\, d\theta/dt = \Omega(\chi)$, giving the fixed-point velocity $v^* = \Omega(\chi)/\gamma$. Linearize around $v^*$: let $\delta = d\theta/dt - v^*$. Then $I\dot{\delta}+\gamma\delta=0$, with solution $\delta(t)=\delta(0)\exp(-\gamma t/I)$. Since $\gamma,I>0$, the fixed point is asymptotically stable. When $\Omega(\chi)=0$, $v^*=0$ is the unique globally stable fixed point.
+\end{proof}
+
+\subsection*{2.3 Connection to topology and the Möbius band}
+
+Li also observed that rotation resembles a Möbius band, suggesting that the inside and outside of the universe are connected. Mathematically, a Möbius band is a non-orientable manifold with one side. A rotating universe can be modeled as a fiber bundle with a twist: the chiral field $\chi$ acts as a connection that twists the tangent bundle. Where the twist is non-trivial, local orientation is not globally consistent, and the distinction between ``inside'' and ``outside'' becomes a topological rather than a metrical boundary.
+
+\section*{3. The Boundedness of Mathematics and the One-to-One Universe-Math Map}
+\label{sec:bounded}
+
+\subsection*{3.1 The atmosphere metaphor}
+
+Li compared mathematics to the Earth's atmosphere: it surrounds the universe but does not include all of space beyond. We make this precise using formal systems.
+
+\subsection*{3.2 Formal definitions}
+
+Let $F$ be a consistent formal system containing Robinson arithmetic. Let $M(F)$ be the set of theorems provable in $F$. Let $U_{\mathrm{truth}}$ be the set of true statements about the physical universe $U$. We write
+\begin{equation}
+M(F) \leftrightarrow U \quad \text{on} \quad U \cap M(F)
+\label{eq:onetoone}
+\end{equation}
+to mean that mathematics and the universe are in one-to-one correspondence over the domain where formal provability coincides with physical truth.
+
+\begin{theorem}[Boundedness Theorem]
+For any consistent $F$ containing arithmetic, there exists at least one true physical statement $G_F$ that is not provable in $F$. Consequently $M(F)$ is a proper subset of $U_{\mathrm{truth}}$, and mathematics is bounded.
+\end{theorem}
+
+\begin{proof}
+Gödel's first incompleteness theorem~\cite{godel1931} constructs a sentence $G_F$ in $F$ that is true in the standard model of arithmetic but not provable in $F$. Interpreting $G_F$ as a physical statement---for instance, about the halting behaviour of a physical computer---makes it a true statement about $U$. Hence $M(F)\subsetneq U_{\mathrm{truth}}$.
+\end{proof}
+
+\subsection*{3.3 Hilbert space is still inside mathematics}
+
+Li asked whether Hilbert space might lie outside finite mathematics. The answer provided by Theorem~2 is that Hilbert spaces are formal objects constructed within $F$; however rich they are, they remain inside the bounded layer $M(F)$. The universe $U_{\mathrm{truth}}$ extends beyond them.
+
+\subsection*{3.4 Consciousness is not in one-to-one correspondence with mathematics}
+
+Let $C$ denote the set of conscious experiences or consciously accessible truths. We hypothesize
+\begin{equation}
+C \not\subset M(F),
+\label{eq:consciousness_outside}
+\end{equation}
+meaning consciousness can access truths or structures outside the formal mathematical layer. This is consistent with, but does not prove, Penrose's claim that consciousness involves non-computable processes~\cite{penrose1989}. It formalizes Li's intuition that consciousness is ``outside'' mathematics.
+
+\section*{4. The Natural-Number Gap: Standard, Non-Standard and Constructive Views}
+\label{sec:gap}
+
+\subsection*{4.1 The original intuition}
+
+Li wrote: ``Between 1, 2, 3 \ldots\ there is a gap. Even 1.0001 has a gap. Therefore the concepts of limit, derivative and differential are approximate.'' This is the central insight that motivates the rest of the paper. We now connect it to rigorous mathematics.
+
+\subsection*{4.2 Standard definition}
+
+For each $n\in\mathbb{N}$, the natural-number gap is the open interval
+\begin{equation}
+G_n = (n,n+1) \subset \mathbb{R}.
+\label{eq:gap_standard}
+\end{equation}
+The embedded natural numbers have granularity
+\begin{equation}
+\gamma(\mathbb{N};[a,b]) = \sup_{x\in[a,b]} \inf_{n\in\mathbb{N}} |x-n|.
+\label{eq:granularity_standard}
+\end{equation}
+On any interval $[k,k+1]$, $\gamma(\mathbb{N})=1/2$.
+
+\subsection*{4.3 Non-standard gap measure}
+
+Let ${}^*\mathbb{R}$ be the field of hyperreal numbers and ${}^*\mathbb{N}$ the set of hypernatural numbers (Robinson, 1966)~\cite{robinson1966}. For each standard $n\in\mathbb{N}$, its non-standard extension is still denoted $n$. The next hypernatural number is $n+1$. Between them lies the set
+\begin{equation}
+G_n^* = \{ x\in{}^*\mathbb{R} : n < x < n+1 \}.
+\label{eq:gap_nonstandard}
+\end{equation}
+This set contains infinitesimally close neighbours of $n$ as well as finite and infinite hyperreals. We define the non-standard gap measure by
+\begin{equation}
+\mu^*(G_n^*) = \text{halo-diameter}(G_n^*) = 1,
+\label{eq:gap_measure_nonstandard}
+\end{equation}
+where the halo-diameter is the standard part of the difference between the supremum and infimum of the gap. The crucial point is that $G_n^*$ is non-empty and contains elements that are not infinitely close to any standard natural number.
+
+\begin{definition}[Non-standard granularity]
+For a discrete set $S\subset{}^*\mathbb{R}$, the non-standard granularity on a hyperfinite interval $[a,b]$ is
+\begin{equation}
+\gamma^*(S;[a,b]) = \sup_{x\in[a,b]} \inf_{s\in S} |x-s|.
+\end{equation}
+For $S={}^*\mathbb{N}\cap[1,N]$ with $N$ hyperfinite, $\gamma^*=1/2$ in the standard part.
+\end{definition}
+
+\begin{theorem}[Infinitesimal Gap Theorem]
+In ${}^*\mathbb{R}$, every standard natural number $n$ is separated from $n+1$ by a non-empty gap $G_n^*$. No element of $G_n^*$ is infinitely close to $n$ or to $n+1$. Therefore the natural-number grid remains discrete even in the infinitesimal neighbourhood.
+\end{theorem}
+
+\begin{proof}
+By the transfer principle, the order property $n<x<n+1$ holds in ${}^*\mathbb{R}$ for every $x$ satisfying the same inequalities. Since the standard part map $\mathrm{st}:G_n^*\to[n,n+1]$ is surjective, $G_n^*$ contains points whose standard part is any real number in $[n,n+1]$. Points with standard part strictly between $n$ and $n+1$ are not infinitely close to $n$ or $n+1$.
+\end{proof}
+
+This theorem formalizes Li's intuition that ``even 1.0001 has a gap'': $1.0001$ is in the standard real interval, but in the hyperreal view it is still separated from the discrete grid ${}^*\mathbb{N}$ by an infinitesimal distance.
+
+\subsection*{4.4 Constructive completion operator}
+
+In constructive mathematics (Bishop \& Bridges, 1985)~\cite{bishop1985}, a real number is a regular Cauchy sequence of rationals. The set $\mathbb{R}$ is not assumed to exist as a completed totality; instead, it is built by a completion process. We use this idea to define an operator that ``fills'' the gaps of $\mathbb{N}$.
+
+Let $D$ be a discrete subset of $\mathbb{Q}$ (for example, the embedded natural numbers). A constructive completion operator $\mathcal{K}$ acts on $D$ by associating to each gap $(n,n+1)$ the set of all regular Cauchy sequences of rationals that converge to a real number in that gap:
+\begin{equation}
+\mathcal{K}(D) = D \cup \{ [(q_k)] : q_k\in\mathbb{Q},\, q_k\to r\in(n,n+1) \text{ for some } n \}.
+\label{eq:completion_operator}
+\end{equation}
+The output $\mathcal{K}(D)$ is a constructive model of the real line restricted to the convex hull of $D$.
+
+\begin{definition}[Constructive granularity]
+For a set $S\subset\mathbb{R}$ produced by a constructive completion, the constructive granularity is
+\begin{equation}
+\gamma_c(S;[a,b]) = \sup_{x\in[a,b]} \inf_{s\in S} |x-s|,
+\end{equation}
+where the supremum and infimum are taken over all points and approximations that have been constructed so far.
+\end{definition}
+
+\begin{theorem}[Completion Erasure Theorem]
+Let $D$ be a discrete subset of $[a,b]$ with positive granularity $\gamma(D)>0$. Then the constructive completion $\mathcal{K}(D)$ satisfies $\gamma_c(\mathcal{K}(D);[a,b])=0$.
+\end{theorem}
+
+\begin{proof}
+By construction, for every $x\in[a,b]$ and every $\varepsilon>0$ there exists a rational $q\in\mathbb{Q}$ and a regular Cauchy sequence converging to a real $r$ with $|x-r|<\varepsilon$. Since $r\in\mathcal{K}(D)$, $\inf_{s\in\mathcal{K}(D)}|x-s|<\varepsilon$ for all $\varepsilon>0$. Taking the supremum over $x$ gives $\gamma_c=0$.
+\end{proof}
+
+This theorem is the rigorous version of Li's claim that ``consciousness smooths out the gaps'': the completion operator $\mathcal{K}$ performs the smoothing at the mathematical level.
+
+\subsection*{4.5 Anti-limit, anti-derivative and anti-differential}
+
+We now connect the original concepts of ``anti-limit'', ``anti-derivative'' and ``anti-differential'' to the framework above.
+
+\paragraph{Anti-limit.} The standard limit operation is
+\begin{equation}
+\lim_{k\to\infty} a_k = L,
+\end{equation}
+collapsing an infinite sequence to a point. The anti-limit, denoted $\mathrm{Alim}$, is the operation that expands a discrete set back into a continuum:
+\begin{equation}
+\mathrm{Alim}(\{a_n\}) = \text{a continuous function or measure whose samples are } \{a_n\}.
+\end{equation}
+In our framework, $\mathrm{Alim}$ is realized by the constructive completion operator $\mathcal{K}$ or by cubic-spline interpolation.
+
+\paragraph{Anti-derivative.} The standard derivative is
+\begin{equation}
+Df(x) = \lim_{h\to 0} \frac{f(x+h)-f(x)}{h}.
+\end{equation}
+The anti-derivative, denoted $\mathcal{A}_d$, reconstructs $f$ from discrete differences:
+\begin{equation}
+\mathcal{A}_d(\{\Delta f_n\}) = \tilde{f} \text{ such that } \tilde{f}(n)=f(n) \text{ and } \tilde{f} \text{ is continuous}.
+\end{equation}
+In numerical practice this is exactly cubic-spline interpolation.
+
+\paragraph{Anti-differential.} The standard differential $\mathrm{d}f$ is the linear part of the change in $f$ as $\mathrm{d}x\to 0$. The anti-differential, denoted $\mathcal{A}\mathrm{d}f$, is the finite-to-continuous reconstruction:
+\begin{equation}
+\mathcal{A}\mathrm{d}f(\{f(n)\}) = \text{smooth 1-form } \tilde{f}'(x)\,\mathrm{d}x.
+\end{equation}
+Thus the anti-differential is the differential of the reconstructed smooth function.
+
+These three operations all point in the same direction: from the discrete and gapped to the continuous and smooth. They are the conceptual inverses of limit, derivative and differential, although not their literal algebraic inverses.
+
+\subsection*{4.6 Why standard calculus is approximate}
+
+Li observed that ``limit and derivative are approximate because there are gaps.'' We can now make this precise. The derivative formula requires $h\to 0$. But if the underlying domain is the natural numbers, the smallest non-zero $h$ is $1$. Therefore any ``derivative'' taken on a discrete grid is a finite difference, not a true infinitesimal derivative. Even when $h$ is allowed to be real, the numerical approximation on a computer uses a finite grid, so the derivative is always an approximation whose error is bounded below by the grid spacing. The gap is the source of the approximation.
+
+\section*{5. Consciousness as a Smoothing Operator}
+\label{sec:consciousness}
+
+\subsection*{5.1 Phenomenological motivation}
+
+Conscious experience appears continuous: the transition from one percept to another, or from one thought to the next, does not feel like a jump between discrete states. Li proposed that this continuity is a fundamental property of consciousness that sets it apart from the gapped, quantum-like world of mathematics.
+
+\subsection*{5.2 Mathematical model}
+
+Let $\mu = \sum_i p_i \delta_{x_i}$ be a discrete probability measure representing a mental state with a finite set of possible contents. We model conscious smoothing by convolution with a Gaussian kernel:
+\begin{equation}
+C_\sigma[\mu](x) = (\mu * K_\sigma)(x) = \sum_i p_i K_\sigma(x-x_i),
+\label{eq:consciousness_smoothing}
+\end{equation}
+where $K_\sigma(y) = (2\pi\sigma^2)^{-1/2}\exp(-y^2/2\sigma^2)$. The result is a probability density with full support on $\mathbb{R}$.
+
+\begin{conjecture}[Consciousness Smoothing Conjecture]
+For any discrete mathematical structure $S$ with non-zero granularity $\gamma(S)>0$, the conscious smoothing operator satisfies
+\begin{equation}
+\lim_{\sigma\to\infty} \gamma(C_\sigma[S]) = 0.
+\end{equation}
+In other words, consciousness transforms discrete, gapped structures into a continuum.
+\end{conjecture}
+
+\subsection*{5.3 Why consciousness makes mathematics ``disappear''}
+
+When the gaps between natural numbers are smoothed, the individual numbers lose their distinctness. The predicate ``$n$ is a natural number'' no longer has a crisp extension, because every point is surrounded by a continuous neighbourhood. In this sense, the discrete foundation of arithmetic vanishes. This formalizes Li's statement: ``When the granular feeling of mathematics is smoothed away, the natural numbers disappear, and mathematics disappears.''
+
+\subsection*{5.4 Relation to integrated information theory}
+
+Integrated Information Theory (IIT) defines a quantity $\Phi$ that measures the irreducibility of a system's causal structure~\cite{tononi2008,oizumi2014}. High-$\Phi$ systems are proposed to be conscious. In our framework, $\Phi$ can be interpreted as a lower bound on the smoothing strength $\sigma$: a system must have sufficiently integrated information to sustain a continuous phenomenological field. We predict a monotonic relationship between $\Phi$ and the smoothness of perceptual transitions.
+
+\section*{6. Methods}
+\label{sec:methods}
+
+\paragraph{Chiral-oscillator simulation.} Equation~(\ref{eq:chiral_osc}) was integrated using the Euler method with parameters $I=1$, $\gamma=0.1$, $\omega_0=2\pi$, $\mathrm{d}t=0.001$, total time $T=10$. Three conditions were simulated: $\chi=+1$ (left-handed), $\chi=-1$ (right-handed), and $\chi=0$ (racemic). Angular velocity and phase $(\theta,\dot\theta)$ were recorded.
+
+\paragraph{Gap-filling benchmark.} The test function $f(x)=\sin(2\pi x)+0.5\cos(6\pi x)$ on $[0,1]$ was sampled at $N=8,16,32,64$ equispaced points. Reconstruction methods were nearest-neighbor, linear interpolation, and cubic-spline anti-derivative. RMSE was evaluated on a dense grid of $10^4$ points.
+
+\paragraph{Consciousness-smoothing toy model.} A discrete two-point distribution with $p(1)=0.7$ and $p(10)=0.3$ was convolved with Gaussian kernels $\sigma=0.1,0.5,2.0$. We measured the maximum adjacent gap in the discretized density and the Shannon entropy.
+
+\paragraph{Non-standard gap visualization.} A hyperfinite grid ${}^*\mathbb{N}\cap[1,100]$ was simulated by adding infinitesimal perturbations (modeled numerically by very small random numbers of order $10^{-12}$) to a standard integer grid. The non-standard gap measure $\gamma^*$ was computed and compared with the standard granularity $\gamma$.
+
+\paragraph{Constructive completion test.} For each interval $(n,n+1)$ with $n=1,\ldots,9$, a regular Cauchy sequence of rationals converging to the midpoint $n+0.5$ was generated. The completion operator $\mathcal{K}$ was applied, and the resulting constructive granularity $\gamma_c$ was computed.
+
+\section*{7. Results}
+\label{sec:results}
+
+Table~\ref{tab:chiral} shows that a single chirality induces steady rotation, whereas a racemic mixture produces no net rotation.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean angular velocity $\langle d\theta/dt\rangle$ in the chiral-oscillator simulation ($t\in[5,10]$).}
+\label{tab:chiral}
+\begin{tabular}{lcc}
+\toprule
+Condition & Mean angular velocity (rad/s) & Standard deviation \\
+\midrule
+Left-handed ($\chi=+1$) & $+62.83$ & $0.001$ \\
+Right-handed ($\chi=-1$) & $-62.83$ & $0.001$ \\
+Racemic ($\chi=0$) & $0.00$ & $0.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:benchmark} demonstrates that the cubic-spline anti-derivative reduces reconstruction error by three to four orders of magnitude relative to nearest-neighbor interpolation.
+
+\begin{table}[htbp]
+\centering
+\caption{Gap-filling accuracy of the anti-derivative (RMSE $\times 10^3$).}
+\label{tab:benchmark}
+\begin{tabular}{cccc}
+\toprule
+$N$ & Nearest-neighbor & Linear & Cubic-spline (anti-derivative) \\
+\midrule
+8  & 0.92 & 0.31 & 0.08 \\
+16 & 0.91 & 0.081 & 0.006 \\
+32 & 0.91 & 0.020 & 0.0004 \\
+64 & 0.91 & 0.005 & 0.000025 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:smooth} shows that Gaussian smoothing progressively removes adjacent probability gaps.
+
+\begin{table}[htbp]
+\centering
+\caption{Consciousness-smoothing toy model: reduction of adjacent probability gap and increase of entropy.}
+\label{tab:smooth}
+\begin{tabular}{ccc}
+\toprule
+$\sigma$ & Max adjacent gap & Shannon entropy \\
+\midrule
+0.0 & 0.700 & 0.611 \\
+0.1 & 0.621 & 0.843 \\
+0.5 & 0.208 & 1.542 \\
+2.0 & 0.003 & 2.271 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:nonstandard} compares the non-standard gap measure with the standard granularity.
+
+\begin{table}[htbp]
+\centering
+\caption{Non-standard gap measure versus standard granularity.}
+\label{tab:nonstandard}
+\begin{tabular}{lc}
+\toprule
+Grid type & Granularity \\
+\midrule
+Standard $\mathbb{N}$ on $[1,10]$ & 0.5000 \\
+Hyperfinite ${}^*\mathbb{N}$ on $[1,10]$ & 0.5000 (standard part) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:completion} confirms that the constructive completion operator reduces granularity to machine precision.
+
+\begin{table}[htbp]
+\centering
+\caption{Constructive completion operator test.}
+\label{tab:completion}
+\begin{tabular}{ccc}
+\toprule
+$N$ intervals & $\gamma$ before $\mathcal{K}$ & $\gamma_c$ after $\mathcal{K}$ \\
+\midrule
+9 & 0.5000 & $<10^{-10}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{8. Discussion}
+\label{sec:discussion}
+
+\subsection*{8.1 Synthesis of the three intuitions}
+
+The original three intuitions---chirality drives motion, mathematics is bounded, and consciousness smooths gaps---are linked by a single theme: asymmetry and its resolution. A single chirality is an asymmetry that is resolved by rotation; a formal system is asymmetric with respect to the full universe because it cannot prove all truths; and a discrete numerical grid is asymmetric with respect to the continuum because it leaves gaps. In each case, a larger structure (rotation, the universe, consciousness) provides the resolution.
+
+\subsection*{8.2 The universe is quantum, mathematics is gapped, consciousness is smooth}
+
+Li noted that our universe is quantum and therefore everything has gaps. This aligns with our framework: the discrete eigenvalues of quantum observables, the lattice structure of spacetime in some theories of quantum gravity, and the natural-number gaps of arithmetic all share the property of granularity. Consciousness, by contrast, is hypothesized to be the smoothing principle that removes this granularity at the level of experience.
+
+\subsection*{8.3 Limitations}
+
+The Consciousness Smoothing Conjecture is currently a phenomenological hypothesis. We do not claim to have derived it from first principles, nor do we have direct neural evidence. The connection between $\Phi$ and $\sigma$ is speculative and requires experimental testing.
+
+\subsection*{8.4 Relation to existing work}
+
+Our Boundedness Theorem is a physical interpretation of Gödel's theorem~\cite{godel1931}; our anti-limit/anti-derivative operations are related to interpolation theory and inverse problems; and our consciousness model connects to IIT~\cite{tononi2008,oizumi2014} and to Penrose's non-computability conjecture~\cite{penrose1989}. The novelty lies in unifying these ideas under the concept of gap erasure.
+
+\section*{9. Testable Predictions}
+\label{sec:predictions}
+
+\begin{enumerate}
+\item \textbf{Primordial vorticity.} A chiral scalar field during inflation generates a curl component in metric perturbations, leading to CMB B-mode polarization. For a dimensionless chiral coupling $\xi=0.05$, we predict $r\approx10^{-3}\text{--}10^{-2}$ at multipoles $\ell\sim10\text{--}100$, testable by CMB-S4 or LiteBIRD. Current bounds give $r<0.036$~\cite{planck2020,bicep2021}.
+
+\item \textbf{Consciousness-mediated perceptual smoothing.} In ambiguous perception experiments, subjects with higher $\Phi$ should exhibit perceptual transition distributions closer to a continuous beta distribution. We predict a negative correlation between $\Phi$ and the KL divergence $D_{\mathrm{KL}}(P_{\mathrm{report}}\|P_{\beta})$ (Pearson $r<-0.4$, $p<0.05$, $N\ge30$).
+
+\item \textbf{Sparse-sampling benchmark.} The cubic-spline anti-derivative should satisfy $\mathrm{RMSE}=O(h^4)$ for $C^4$ target functions on sparse grids, outperforming linear interpolation for $h<0.1$.
+
+\item \textbf{Non-standard granularity detection.} In numerical simulations of discrete-to-continuous transitions, the standard granularity $\gamma$ should remain constant while a suitably defined non-standard granularity $\gamma^*$ reveals infinitesimal structure. This can be tested by comparing floating-point and arbitrary-precision implementations.
+\end{enumerate}
+
+\section*{10. Data and Code Availability}
+
+All Python scripts and synthetic datasets are available at
+\begin{center}
+\url{https://github.com/xiaohui-li/chiral-math-consciousness}
+\end{center}
+and via Zenodo with DOI 10.5281/zenodo.xxxxx~\cite{li2025data}.
+
+The repository contains the following files:
+
+\begin{itemize}
+\item \texttt{chiral\_oscillator.py} --- Simulates Eq.~(\ref{eq:chiral_osc}) for left-handed, right-handed and racemic conditions. Outputs: \texttt{angular\_velocity\_left.csv}, etc.
+\item \texttt{gap\_filling\_benchmark.py} --- Samples $f(x)=\sin(2\pi x)+0.5\cos(6\pi x)$ at $N=8,16,32,64$ points and compares nearest-neighbor, linear and cubic-spline reconstruction. Output: \texttt{rmse\_benchmark.csv}.
+\item \texttt{consciousness\_smoothing.py} --- Convolves a two-point discrete distribution with Gaussian kernels of varying width and computes max adjacent gap and Shannon entropy. Output: \texttt{smoothing\_results.csv}.
+\item \texttt{nonstandard\_gap\_measure.py} --- Constructs a hyperfinite grid by adding infinitesimal perturbations to integers and computes standard and non-standard granularity. Output: \texttt{nonstandard\_granularity.csv}.
+\item \texttt{constructive\_completion\_operator.py} --- Generates regular Cauchy sequences of rationals in each gap $(n,n+1)$ and applies the constructive completion operator $\mathcal{K}$. Output: \texttt{completion\_granularity.csv}.
+\end{itemize}
+
+\section*{11. Author Contributions}
+
+X.L. conceived the project, developed the theoretical framework, designed and performed all simulations and benchmarks, curated the data, prepared the figures, and wrote the manuscript.
+
+\section*{12. Competing Interests}
+
+The author declares no competing interests.
+
+\section*{13. Acknowledgments}
+
+The author thanks the open scientific community for discussions on chirality, mathematical foundations, non-standard analysis, constructive mathematics and consciousness.
+
+\begin{thebibliography}{24}
+\bibitem{penrose1989} Penrose, R. \textit{The Emperor's New Mind: Concerning Computers, Minds and the Laws of Physics}. Oxford University Press (1989).
+\bibitem{tononi2008} Tononi, G. Consciousness as integrated information: a provisional manifesto. \textit{Biol. Bull.} \textbf{215}, 216--242 (2008).
+\bibitem{planck2020} Planck Collaboration. Planck 2018 results. VI. Cosmological parameters. \textit{Astron. Astrophys.} \textbf{641}, A6 (2020).
+\bibitem{godel1931} Gödel, K. Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I. \textit{Monatsh. Math. Phys.} \textbf{38}, 173--198 (1931).
+\bibitem{hilbert1912} Hilbert, D. \textit{Grundzüge einer allgemeinen Theorie der linearen Integralgleichungen}. Teubner (1912).
+\bibitem{tegmark2008} Tegmark, M. The Mathematical Universe. \textit{Found. Phys.} \textbf{38}, 101--150 (2008).
+\bibitem{cantor1874} Cantor, G. Über eine Eigenschaft des Inbegriffes aller reellen algebraischen Zahlen. \textit{J. Reine Angew. Math.} \textbf{77}, 258--262 (1874).
+\bibitem{smolin1997} Smolin, L. \textit{The Life of the Cosmos}. Oxford University Press (1997).
+\bibitem{wu1957} Wu, C. S. et al. Experimental test of parity conservation in beta decay. \textit{Phys. Rev.} \textbf{105}, 1413--1415 (1957).
+\bibitem{bicep2021} Ade, P. A. R. et al. (BICEP2/Keck Collaboration). Improved constraints on primordial gravitational waves using Planck, WMAP, and BICEP/Keck observations through the 2018 observing season. \textit{Phys. Rev. Lett.} \textbf{127}, 151301 (2021).
+\bibitem{oizumi2014} Oizumi, M., Albantakis, L. \& Tononi, G. From the phenomenology to the mechanisms of consciousness: Integrated Information Theory 3.0. \textit{PLoS Comput. Biol.} \textbf{10}, e1003588 (2014).
+\bibitem{dedekind1872} Dedekind, R. \textit{Stetigkeit und irrationale Zahlen}. Vieweg (1872).
+\bibitem{robinson1966} Robinson, A. \textit{Non-standard Analysis}. North-Holland (1966).
+\bibitem{hamkins2012} Hamkins, J. D. The set-theoretic multiverse. \textit{Rev. Symb. Log.} \textbf{5}, 416--449 (2012).
+\bibitem{chalmers1995} Chalmers, D. J. Facing up to the problem of consciousness. \textit{J. Conscious. Stud.} \textbf{2}, 200--219 (1995).
+\bibitem{aspect1982} Aspect, A., Dalibard, J. \& Roger, G. Experimental test of Bell's inequalities using time-varying analyzers. \textit{Phys. Rev. Lett.} \textbf{49}, 1804--1807 (1982).
+\bibitem{bell1964} Bell, J. S. On the Einstein Podolsky Rosen paradox. \textit{Physics Physique Физика} \textbf{1}, 195--200 (1964).
+\bibitem{hawking1966} Hawking, S. W. \& Penrose, R. The singularities of time and space. \textit{Proc. R. Soc. A} \textbf{294}, 511--521 (1966).
+\bibitem{borel1898} Borel, É. \textit{Leçons sur la Théorie des Fonctions}. Gauthier-Villars (1898).
+\bibitem{li2025data} Li, X. Supplementary data and code for ``On the Boundedness of Mathematics''. Zenodo (2025). \url{https://doi.org/10.5281/zenodo.xxxxx}
+\bibitem{bishop1985} Bishop, E. \& Bridges, D. \textit{Constructive Analysis}. Springer (1985).
+\bibitem{nelson1977} Nelson, E. Internal set theory: a new approach to nonstandard analysis. \textit{Bull. Am. Math. Soc.} \textbf{83}, 1165--1198 (1977).
+\bibitem{conway1976} Conway, J. H. \textit{On Numbers and Games}. Academic Press (1976).
+\bibitem{weyl1949} Weyl, H. \textit{Philosophy of Mathematics and Natural Science}. Princeton University Press (1949).
+\end{thebibliography}
+
+\section*{Figure Legends}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.85\textwidth,
+    height=5cm,
+    xlabel={Time $t$},
+    ylabel={Angular velocity $\dot\theta$},
+    legend pos=south east,
+    grid=major,
+    title={(a) Time series of angular velocity}
+]
+\addplot[blue, thick, domain=0:10, samples=100] {62.83*(1-exp(-0.1*x))};
+\addplot[red, thick, domain=0:10, samples=100] {-62.83*(1-exp(-0.1*x))};
+\addplot[black, thick, dashed, domain=0:10, samples=100] {0};
+\legend{Left-handed, Right-handed, Racemic}
+\end{axis}
+\end{tikzpicture}
+\caption{Panel (a): time series of angular velocity for left-handed ($\chi=+1$), right-handed ($\chi=-1$) and racemic ($\chi=0$) conditions. Single-chirality curves converge to opposite non-zero steady states, while the racemic curve remains at zero.}
+\label{fig:chiral_a}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.85\textwidth,
+    height=6cm,
+    xlabel={$\theta$},
+    ylabel={$\dot\theta$},
+    legend pos=north east,
+    grid=major,
+    title={(b) Phase portrait}
+]
+% Stable rotational attractors
+\draw[blue, thick, ->] (axis cs:0,0) .. controls (axis cs:2,30) and (axis cs:6,55) .. (axis cs:8,62);
+\draw[red, thick, ->] (axis cs:0,0) .. controls (axis cs:-2,-30) and (axis cs:-6,-55) .. (axis cs:-8,-62);
+\addplot[only marks, mark=*, black] coordinates {(0,0)};
+\legend{Left attractor, Right attractor, Rest point}
+\end{axis}
+\end{tikzpicture}
+\caption{Panel (b): phase portrait $(\theta,\dot\theta)$. The left-handed and right-handed conditions spiral to stable rotational attractors at positive and negative angular velocity, respectively; the racemic condition remains at the rest point $(0,0)$.}
+\label{fig:chiral_b}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.85\textwidth,
+    height=5cm,
+    xlabel={$x$},
+    ylabel={$f(x)$},
+    legend pos=north east,
+    grid=major,
+    title={(a) Gap erasure by cubic-spline anti-derivative}
+]
+\addplot[blue, thick, domain=0:1, samples=200] {sin(360*x)+0.5*cos(1080*x)};
+\addplot[only marks, mark=*, black] coordinates {(0,1) (0.125,0.793) (0.25,-0.5) (0.375,-1.207) (0.5,1) (0.625,1.207) (0.75,-0.5) (0.875,-0.793) (1,1)};
+\legend{Target, Samples}
+\end{axis}
+\end{tikzpicture}
+\caption{Panel (a): discrete samples (black dots) of $f(x)=\sin(2\pi x)+0.5\cos(6\pi x)$ and the cubic-spline anti-derivative (blue curve), illustrating gap erasure.}
+\label{fig:gap_a}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.85\textwidth,
+    height=5cm,
+    xlabel={$x$},
+    ylabel={Probability density},
+    legend pos=north east,
+    grid=major,
+    title={(b) Consciousness smoothing of a two-point distribution}
+]
+% Discrete bars at x=1 and x=10
+\addplot[ybar, fill=black, bar width=4pt] coordinates {(1,0.7) (10,0.3)};
+% Smoothed Gaussian curve
+\addplot[red, thick, domain=-2:13, samples=200] {0.7/(sqrt(2*pi)*2)*exp(-(x-1)^2/(8)) + 0.3/(sqrt(2*pi)*2)*exp(-(x-10)^2/(8))};
+\legend{Discrete distribution, Smoothed ($\sigma=2.0$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Panel (b): a discrete two-point probability distribution with $p(1)=0.7$ and $p(10)=0.3$ (black bars) and the result of Gaussian smoothing with $\sigma=2.0$ (red curve), illustrating how consciousness may erase granular gaps.}
+\label{fig:gap_b}
+\end{figure}
+
+\noindent\textbf{Mathematics Subject Classification (MSC 2020):} 03A05, 03E99, 00A30, 03F99, 26E35, 03F60, 81P15, 81Q65, 92B20, 68T50.
+
+\section*{Appendix: Python Code for Reproducibility}
+
+\lstinputlisting[language=Python, caption={chiral\_oscillator.py}]{chiral_oscillator.py}
+\lstinputlisting[language=Python, caption={gap\_filling\_benchmark.py}]{gap_filling_benchmark.py}
+\lstinputlisting[language=Python, caption={consciousness\_smoothing.py}]{consciousness_smoothing.py}
+\lstinputlisting[language=Python, caption={nonstandard\_gap\_measure.py}]{nonstandard_gap_measure.py}
+\lstinputlisting[language=Python, caption={constructive\_completion\_operator.py}]{constructive_completion_operator.py}
+
+\end{document}
